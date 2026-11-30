@@ -39,13 +39,29 @@ function atomic_write_json(string $path, array $data): void
     fclose($lockHandle);
 }
 
-function load_master_data(string $path): array
+function published_json_path(array $config): string
+{
+    $repoPath = $config['pages_repo_path'] ?? '';
+    $base = $repoPath !== '' ? rtrim($repoPath, '/') : dirname(__DIR__, 2);
+
+    return $base . '/docs/data/parishes_public.json';
+}
+
+/**
+ * Legge il master locale. Se non esiste, parte dal JSON già pubblicato
+ * (baseline = dati live), così il primo Publish non cancella nulla.
+ */
+function load_master_data(string $path, ?string $seedPath = null): array
 {
     $default = [
         'version' => 1,
         'updated_at' => date(DATE_ATOM),
         'parishes' => [],
     ];
+
+    if (!file_exists($path) && $seedPath !== null) {
+        return read_json_file($seedPath, $default);
+    }
 
     return read_json_file($path, $default);
 }

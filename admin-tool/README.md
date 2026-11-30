@@ -4,7 +4,7 @@ Questo tool gestisce il dataset master e genera il JSON pubblico.
 
 ## Avvio
 1. Crea `config.local.php` (vedi README principale)
-2. Allinea il master ai dati pubblicati (dalla root del repo): `cp docs/data/parishes_public.json admin-tool/data/parishes_master.json`
+2. `git pull`: se `data/parishes_master.json` non esiste, il backoffice parte dai dati pubblicati in `docs/data/parishes_public.json`
 3. Avvia il server locale:
 ```
 php -S localhost:8000 -t public

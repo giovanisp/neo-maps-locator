@@ -18,7 +18,7 @@ if (!isset($_SESSION['admin_logged'])) {
 $masterPath = __DIR__ . '/data/parishes_master.json';
 $publicPath = __DIR__ . '/data/parishes_public.json';
 
-$master = load_master_data($masterPath);
+$master = load_master_data($masterPath, published_json_path($config));
 regenerate_public_json($master, $publicPath);
 
 $repoPath = $config['pages_repo_path'] ?? '';
@@ -50,8 +50,7 @@ if ($missingIds) {
     http_response_code(409);
     echo "Publish annullato: il master non contiene queste parrocchie già pubblicate: "
         . htmlspecialchars(implode(', ', $missingIds))
-        . ". Allinea admin-tool/data/parishes_master.json a docs/data/parishes_public.json"
-        . " (vedi README). Per nascondere una parrocchia usa \"Disattiva\" invece di cancellarla.";
+        . ". Il master locale è indietro rispetto ai dati pubblicati: vedi README (Master locale e baseline). Per nascondere una parrocchia usa \"Disattiva\" invece di cancellarla.";
     exit;
 }
 
