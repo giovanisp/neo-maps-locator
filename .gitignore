@@ -12,9 +12,9 @@ dist
 dist-ssr
 *.local
 
-# Admin tool (local-only)
- /admin-tool/config.local.php
- /admin-tool/data/parishes_master.json
+# Admin tool (local-only): credenziali, master con email interne, file generati/lock
+/admin-tool/config.local.php
+/admin-tool/data/
 
 # Editor directories and files
 .vscode/*

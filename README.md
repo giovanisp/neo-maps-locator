@@ -113,14 +113,24 @@ return [
 ];
 ```
 
-### 2) Avvio backoffice
+### 2) Inizializza il master dai dati pubblicati
+
+`admin-tool/data/` è escluso da git (contiene le email interne). Al primo avvio, o se il JSON pubblico è stato modificato direttamente su GitHub, allinea il master partendo dalla root del repo:
+
+```bash
+cp docs/data/parishes_public.json admin-tool/data/parishes_master.json
+```
+
+Il Publish viene annullato se il master non contiene tutte le parrocchie già pubblicate. Per nascondere una parrocchia usa "Disattiva" invece di cancellarla.
+
+### 3) Avvio backoffice
 
 ```bash
 cd admin-tool
 php -S localhost:8000 -t public
 ```
 
-### 3) Publish verso GitHub Pages
+### 4) Publish verso GitHub Pages
 
 Dal backoffice usa il pulsante **Publish**. Il processo:
 

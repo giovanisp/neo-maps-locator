@@ -34,6 +34,27 @@ if (!is_dir(dirname($targetJson))) {
     mkdir(dirname($targetJson), 0775, true);
 }
 
+// Blocca il publish se sovrascriverebbe parrocchie già pubblicate che il master
+// non contiene (master assente, vuoto o non allineato al JSON pubblico).
+$collectIds = static function (array $data): array {
+    return array_values(array_filter(array_map(
+        static fn($parish) => (string)($parish['id'] ?? ''),
+        $data['parishes'] ?? []
+    )));
+};
+$publishedIds = $collectIds(read_json_file($targetJson, ['parishes' => []]));
+$newIds = $collectIds(read_json_file($publicPath, ['parishes' => []]));
+$missingIds = array_diff($publishedIds, $newIds);
+
+if ($missingIds) {
+    http_response_code(409);
+    echo "Publish annullato: il master non contiene queste parrocchie già pubblicate: "
+        . htmlspecialchars(implode(', ', $missingIds))
+        . ". Allinea admin-tool/data/parishes_master.json a docs/data/parishes_public.json"
+        . " (vedi README). Per nascondere una parrocchia usa \"Disattiva\" invece di cancellarla.";
+    exit;
+}
+
 copy($publicPath, $targetJson);
 file_put_contents($targetVersion, date(DATE_ATOM));
 
