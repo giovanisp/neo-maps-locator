@@ -4,11 +4,12 @@ Questo tool gestisce il dataset master e genera il JSON pubblico.
 
 ## Avvio
 1. Crea `config.local.php` (vedi README principale)
-2. Avvia il server locale:
+2. `git pull`: se `data/parishes_master.json` non esiste, il backoffice parte dai dati pubblicati in `docs/data/parishes_public.json`
+3. Avvia il server locale:
 ```
 php -S localhost:8000 -t public
 ```
-3. Apri `http://localhost:8000`
+4. Apri `http://localhost:8000`
 
 ## Funzionalità
 - Login admin
@@ -18,5 +19,6 @@ php -S localhost:8000 -t public
 - Publish con git add/commit/push
 
 ## Note
-- Non pubblicare `config.local.php` e `parishes_master.json`
+- `config.local.php` e `data/` sono esclusi da git: non forzarne l'aggiunta
+- Il Publish si blocca se il master non contiene tutte le parrocchie già pubblicate
 - Il JSON pubblico viene filtrato tramite allow-list dei campi

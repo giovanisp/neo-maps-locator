@@ -113,14 +113,20 @@ return [
 ];
 ```
 
-### 2) Avvio backoffice
+### 2) Master locale e baseline
+
+`admin-tool/data/` è escluso da git (contiene le email interne). Se `admin-tool/data/parishes_master.json` non esiste, il backoffice parte dai dati già pubblicati in `docs/data/parishes_public.json` (dentro `pages_repo_path`): fai `git pull` prima di avviarlo. Se il JSON pubblico è stato modificato direttamente su GitHub e il master locale è rimasto indietro, elimina il master locale (dopo averne fatto una copia, se contiene email interne) e riavvia.
+
+Il Publish viene annullato se il master non contiene tutte le parrocchie già pubblicate. Per nascondere una parrocchia usa "Disattiva" invece di cancellarla.
+
+### 3) Avvio backoffice
 
 ```bash
 cd admin-tool
 php -S localhost:8000 -t public
 ```
 
-### 3) Publish verso GitHub Pages
+### 4) Publish verso GitHub Pages
 
 Dal backoffice usa il pulsante **Publish**. Il processo:
 

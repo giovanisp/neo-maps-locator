@@ -73,7 +73,7 @@ if (!isset($_SESSION['admin_logged'])) {
     exit;
 }
 
-$master = load_master_data($masterPath);
+$master = load_master_data($masterPath, published_json_path($config));
 $parishes = $master['parishes'] ?? [];
 
 if (isset($_GET['action']) && $_GET['action'] === 'toggle' && isset($_GET['id'])) {

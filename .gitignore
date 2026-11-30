@@ -1,29 +1,11 @@
-# Logs
-logs
+# Admin tool (local-only): credenziali, master con email interne, file generati/lock
+/admin-tool/config.local.php
+/admin-tool/data/
+
+# Log, editor e sistema
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Admin tool (local-only)
- /admin-tool/config.local.php
- /admin-tool/data/parishes_master.json
-
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
-.dyad/
